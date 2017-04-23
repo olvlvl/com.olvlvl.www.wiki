@@ -1,8 +1,9 @@
 # Autoconfig extensions
 
 [Autoconfig][] is a feature of [ICanBoogie][] that automatically generates a single configuration
-file for the application from various sources. It now supports extensions so that components can
-participate in the Autoconfig generation process and provide additional features more easily.
+from various sources, that is used to bootstrap the application. It now supports extensions so that
+components can participate in the Autoconfig generation process and provide additional features more
+easily.
 
 <!-- body -->
 
@@ -103,6 +104,34 @@ class ModuleExtension extends ExtensionAbstract
 	}
 }
 ```
+
+
+
+
+
+## Registering an extension
+
+Once your extension is created you need to register it using the `composer.json` file of your
+application or package.
+
+The following example demonstrates how to register a `ModuleExtension`, using the `extra` section:
+
+```json
+	"extra": {
+		"icanboogie": {
+			"autoconfig-extension": "ICanBoogie\\Module\\Autoconfig\\ModuleExtension",
+		}
+	}
+```
+
+
+
+
+
+## tl;dr
+
+With Autoconfig extensions, packages can participate in the Autoconfig process, alter the
+configuration or add their own bits.
 
 
 
