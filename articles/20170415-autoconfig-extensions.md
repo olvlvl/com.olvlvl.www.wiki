@@ -1,9 +1,8 @@
 # Autoconfig extensions
 
 [Autoconfig][] is a feature of [ICanBoogie][] that automatically generates a single configuration
-from various sources, that is used to bootstrap the application. It now supports extensions so that
-components can participate in the Autoconfig generation process and provide additional features more
-easily.
+file from various sources to bootstrap the application. Extensions can participate in that process
+to provide additional features.
 
 <!-- body -->
 
@@ -15,12 +14,12 @@ easily.
 
 An Autoconfig extension is created by extending the [ExtensionAbstract][] class and implementing the
 `alter_schema()`, `synthesize()`, and `render()` methods. Most likely, the extension will require a
-new property in the autoconfig fragments, it needs be specified with the `alter_schema()` method so
+new property in the autoconfig fragments, it needs to be specified with the `alter_schema()` method so
 that the schema can be validated. Autoconfig is very strict with its [schema](https://github.com/ICanBoogie/ICanBoogie/blob/4.0/lib/Autoconfig/schema.json).
 
 The following example is an excerpt of the extension used by [icanboogie/module][] to alter the
 autoconfig with the configuration files defined by the application's modules. The extension also
-adds an autoload property that can be used to specify the custom modules used by the application.
+adds an autoconfig property that can be used to specify the custom modules used by the application.
 
 ```php
 <?php
@@ -130,8 +129,8 @@ The following example demonstrates how to register a `ModuleExtension`, using th
 
 ## tl;dr
 
-With Autoconfig extensions, packages can participate in the Autoconfig process, alter the
-configuration or add their own bits.
+With Autoconfig extensions, packages can participate in the Autoconfig process to provide additional
+features.
 
 
 
