@@ -4,8 +4,6 @@ In a previous article I explained [how to install PHP extensions from source][0]
 longer available starting PHP 7.4][1] and PECL is bundled with it. I think I found a simpler
 solution that works with PECL packages and still does not require the PECL command.
 
-<!-- body -->
-
 The issue I had installing extensions from source is that some are tricky, especially when they use
 Git submodules (I'm looking at you `mongodb`). What's nice about PECL packages is that the source is
 ready to be compiled and the URLs to get the packages is consistent. So I started investigating that

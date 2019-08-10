@@ -6,8 +6,6 @@ find topics that will help you extract sets of them into cute queries. It's easi
 class with three methods to add a caching layer, than a whole repository. It will also help in
 making your application more maintainable.
 
-<!-- body -->
-
 ## A case of recipe indexing
 
 At [HelloFresh][], I use [Elasticsearch][] to store projected recipes that are ready to be

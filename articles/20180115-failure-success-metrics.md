@@ -4,8 +4,6 @@
 would speed up indexing batches of recipes. Alas, comparing metrics I quickly realized that
 something was going wrong.
 
-<!-- body -->
-
 ## Still indexing recipes
 
 One of the criteria for a recipe to be indexed is that it needs to be used by at least one active

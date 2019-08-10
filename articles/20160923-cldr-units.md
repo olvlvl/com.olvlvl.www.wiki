@@ -4,8 +4,6 @@ I just released [ICanBoogie/CLDR v1.8][] with support for units, another part of
 Quantities of units such as years, months, days, hours, minutes and seconds can be formatted— for
 example, in English, "1 day" or "3 days".
 
-<!-- body -->
-
 It's easy to make use of this functionality via a locale's units:
 
 ```php

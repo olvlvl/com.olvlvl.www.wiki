@@ -4,8 +4,6 @@ In my quest to a framework agnostic [Brickrouge][], and a replacement for MooToo
 [Utilities.Assets][], I entered the new and exiting territory of [ECMAScript 6][] and its
 [promises][], and I'm never looking back! NEVER!
 
-<!-- body -->
-
 ## Use cases
 
 ### Loading custom elements through an API

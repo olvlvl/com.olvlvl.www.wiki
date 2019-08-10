@@ -6,9 +6,6 @@ properties; the request context now implements `ArrayAccess`; the `transform_par
 returns flatten and/or normalized request parameters.
 
 
-<!-- body -->
-
-
 ## Safe and idempotent requests
 
 Safe methods are HTTP methods that do not modify resources. For instance, using `GET` or `HEAD` on a

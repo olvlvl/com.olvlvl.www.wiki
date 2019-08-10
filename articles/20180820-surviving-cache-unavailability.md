@@ -4,8 +4,6 @@ After a year of good and loyal service the [Redis][] instance used by my service
 by AWS for some unknown reason—making the service inoperative for about 30 minutes. A situation that
 could have been avoided if the service was resilient to cache unavailability.
 
-<!-- body -->
-   
 ## The life time of a request
 
 The service implements the [command dispatcher pattern][1], for each request a corresponding

@@ -4,8 +4,6 @@
 file from various sources to bootstrap the application. Extensions can participate in that process
 to provide additional features.
 
-<!-- body -->
-
 
 
 

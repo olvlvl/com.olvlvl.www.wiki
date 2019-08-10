@@ -6,8 +6,6 @@ took me a few hours to update my Dockerfile and replace PECL calls with manual i
 MongoDB one was quite tricky. I wrote this article because I wanted to play with [PHP 7.4][php74]
 but hit a wall with installing extensions. I hope it will be of some help.
 
-<!-- body -->
-
 **EDIT:** I think I found [a simpler solution using PECL packages][3].
 
 ## Initial Dockerfile, with PECL

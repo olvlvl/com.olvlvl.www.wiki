@@ -3,8 +3,6 @@
 In my ever lasting quest to improve the response time of [Icybee][], I introduced a new markup that,
 with very little effort, caches rendered template fragments.
 
-<!-- body -->
-
 Icybee uses [Patron][] as its primary rendering engine. Its templates are defined using special HTML
 tags, as demonstrated in the following example:
 
