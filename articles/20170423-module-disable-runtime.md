@@ -1,4 +1,4 @@
-# Modules can no longer be disabled at runtime
+# ICanBoogie's modules can no longer be disabled at runtime
 
 A lot has changed since I introduced modules in [WdCore][], the ancestor of [ICanBoogie][]. Their
 initial implementation was inspired by their counterpart in Drupal 5, at a time where you would

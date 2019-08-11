@@ -16,8 +16,8 @@ command dispatcher is kind of the same except it's not supposed to return a resu
 ## The basic idea of a query dispatcher
 
 A query dispatcher matches a query object with a query handler. The query object contains all the
-necessary information to perform the query and its handler performs the query, using a repository or
-a finder, and returns a result: an entity or a collection of entities.
+necessary information to for its handler to perform the query, using a repository or a finder. The
+handler returns an entity or a collection of entities.
 
 
 
@@ -25,19 +25,19 @@ a finder, and returns a result: an entity or a collection of entities.
 
 ### The query object
 
-In order for the caching to work properly, it is crucial that your application has no state.
-Everything required for the query must be defined inside the query object, any external factor would
-corrupt the cache.
+In order for the caching to work properly, it is crucial for the application to have no state. At
+least, no state that may alter the result of a query. Everything required for the query must be
+defined inside the query object, any external factor would corrupt the cache.
 
 The following example demonstrates the implementation of a `ShowRecipe` query, that would be used to
-fetch a record matching a given identifier:
+fetch a recipe with a matching identifier:
 
 ```php
 <?php
 
-// …
+// ...
 
-class ShowRecipe
+final class ShowRecipe
 {
 	/**
      * @var string
@@ -58,30 +58,32 @@ class ShowRecipe
 ## Caching responses
 
 Caching responses requires the interaction of multiple components: an action handling the HTTP
-request, a query dispatcher handling the query, a method turning a query into a response, event
-subscribers dealing with the response cache, and of course the response cache.
+request, a query dispatcher handling the query, a method turning a query into a response, a cache
+layer, and of course a cache for the responses.
 
 
 
 
 
-### Implementing the _show_ action
+### Implementing the 'show' action
 
-The _show_ action uses a `ShowRecipe` query to fetch one record. It uses the `respondToCommand()`
+The 'show' action uses a `ShowRecipe` query to fetch one record. It uses the `respondToCommand()`
 method defined by its parent class to dispatch the query and return a `Response` instance, that's
 where the magic happens.
 
 ```php
 <?php
 
-// …
+// ...
 
-class RecipeController extends ControllerAbstract
+final class ShowAction implements Action
 {
-    protected function show(string $id): Response
+    public function __invoke(Request $request): Response
     {
+    	// ...
+
         return $this->respondToQuery(
-        	new ShowRecipe($id)
+            new ShowMenu($id)
         );
     }
 }
@@ -91,113 +93,51 @@ class RecipeController extends ControllerAbstract
 
 
 
-### Implementing the _respondToQuery()_ method
+### Implementing the cache layer
 
-The `respondToQuery()` method dispatches a query and returns a `Response` instance. _before_ and
-_after_ events are emitted around the dispatching, listeners can use them for many things, in our
-case the _before_ event is used to provide a response obtained from the cache, while the _after_
-event is used to refresh the cache.
+The cache layer is implemented as a decorator of `QueryResponder`. The `respondToQuery()` method
+accepts a query object and return a `Response`. So, before the method is delegated to the decorated
+responder we try to get a response from the cache. And after the call is delegated we update the
+cache with a fresh response.
 
-Notice that if `beforeQuery()` provides a response the query is not dispatched and no response is
-created, we just use the provided response.
+Here's an excerpt of the implementation:
 
 ```php
 <?php
 
-// …
+// ...
 
-abstract class ControllerAbstract
+final class CachedQueryResponder implements QueryResponder
 {
-	// …
+	// ...
 
-    protected function respondToQuery(object $query): Response
+    /**
+     * @inheritDoc
+     */
+    public function respondToQuery(object $query): Response
     {
-        $response = $this->beforeQuery($query);
+        $shouldHandleCaching = $this->shouldHandleCaching();
 
-        if (!$response) {
-            $result = $this->dispatchQuery($query);
-            $response = $this->respond($query, $result);
+        if ($shouldHandleCaching) {
+            $response = $this->retrieveResponse($query);
+
+            if ($response) {
+                return $response;
+            }
         }
 
-        return $this->afterQuery($query, $response);
+        $response = $this->decorated->respondToQuery($query);
+
+        if ($shouldHandleCaching) {
+            $this->storeResponse($query, $response);
+        }
+
+        return $response;
     }
 
-    private function beforeQuery(object $query): ?Response
-    {
-        $this->eventDispatcher->dispatch(
-            BeforeQueryEvent::NAME,
-            $event = new BeforeQueryEvent($query)
-        );
-
-        return $event->getResponse();
-    }
-
-    private function afterQuery(object $query, Response $response): Response
-    {
-        $this->eventDispatcher->dispatch(
-            AfterQueryEvent::NAME,
-            $event = new AfterQueryEvent($query, $response)
-        );
-
-        return $event->getResponse();
-    }
+	// ...
 }
 ```
-
-Now that we are emitting events, we need a subscriber to provide us with cached responses.
-
-
-
-
-
-### The query subscriber
-
-The query subscriber listens to query events, namely `BeforeQueryEvent` and `AfterQueryEvent`. It
-tries to return a cached response on `BeforeQueryEvent`, and, if it failed, caches a fresh response
-on `AfterQueryEvent`. The subscriber also manages the `X-Response-Cache` header and set its value to
-`Hit` or `Miss` so that we can determine if the response is coming from the cache or not.
-
-```php
-<?php
-
-// …
-
-class QuerySubscriber implements EventSubscriberInterface
-{
-	// …
-
-    public function beforeQuery(BeforeQueryEvent $event): void
-    {
-        $query = $event->getQuery();
-        $response = $this->cache->retrieve($query);
-
-        if (!$response) {
-            return;
-        }
-
-        $response->headers->set(self::HEADER_RESPONSE_CACHE, self::CACHE_HIT);
-
-        $event->setResponse($response);
-    }
-    
-    public function afterQuery(AfterQueryEvent $event): void
-    {
-        $query = $event->getQuery();
-        $response = $event->getResponse();
-
-        if ($response->getStatusCode() !== Response::HTTP_OK ||
-            $response->headers->get(self::HEADER_RESPONSE_CACHE) === self::CACHE_HIT) {
-            return;
-        }
-
-        $this->cache->store($query, $response);
-        $response->headers->set(self::HEADER_RESPONSE_CACHE, self::CACHE_MISS);
-    }
-}
-```
-
-We are done with the _query_ part. We'll learn about the response cache in a bit, but for now let's
-see how to keep the cache consistent.
 
 
 
@@ -207,28 +147,33 @@ see how to keep the cache consistent.
 
 The cache is only consistent if executing a same query without it would yield the same result. It
 might be acceptable in some situation to serve stale results, but that's not what we're aiming for
-here. When a contributor updates a recipe their changes should be reflected immediately.
+here. When a contributor updates a recipe, their changes should be reflected immediately.
 
 Just like we use a query dispatcher to fetch data, we use a command dispatcher to
 create/update/delete data. So, in order to keep our cache fresh, we have to invalidate the
 corresponding responses. For instance, when a recipe is created responses cached after `ListRecipes`
 must be invalidated.
 
-We use another subscriber for this:
+We use another decorator, for the `CommandResponder` this time:
 
 ```php
 <?php
 
-// …
+// ...
 
-class CommandSubscriber implements EventSubscriberInterface
+final class CacheInvalidatingCommandResponder implements CommandResponder
 {
-    public function onDispatch(DispatchEvent $event): void
-    {
-        $command = $event->getCommand();
+	/**
+	 * @inheritDoc
+	 */
+	public function respondToCommand(object $command): Response
+	{
+	    $response = $this->decorated->respondToCommand($command);
 
-        $this->cache->remove($command);
-    }
+	    $this->invalidate($command, $response);
+
+	    return $response;
+	}
 }
 ```
 
@@ -248,16 +193,17 @@ tagged to be easily invalidated. For instance both the `ShowRecipe` and `ListRec
 also could use `ingredient`, so that when ingredients used in recipes are updated the cached
 responses are also invalidated. The granularity of the cache is up to you.
 
-I usually enumerate basic tags in an interface:
+Cache tags are enumerated in an interface (I'm actually using more specific tags like
+`RECIPE_SINGLE` and `RECIPE_MULTIPLE`, but I'm keeping this example simple):
 
 ```php
 <?php
 
 interface CacheTagEnum
 {
-    const INGREDIENT = 'ingredient';
-    const RECIPE = 'recipe';
-    const RESPONSE = 'response';
+    public const INGREDIENT = 'ingredient';
+    public const RECIPE = 'recipe';
+    public const RESPONSE = 'response';
 }
 ```
 
@@ -267,7 +213,7 @@ tags to use:
 ```php
 <?php
 
-// …
+// ...
 
 interface HasCacheTags
 {
@@ -280,11 +226,11 @@ interface HasCacheTags
 ```php
 <?php
 
-// …
+// ...
 
 class ShowRecipe implements HasCacheTags
 {
-	// …
+	// ...
 
 	public function getCacheTags(): array
 	{
@@ -295,11 +241,11 @@ class ShowRecipe implements HasCacheTags
 ```php
 <?php
 
-// …
+// ...
 
 class UpdateRecipe implements HasCacheTags
 {
-	// …
+	// ...
 
 	public function getCacheTags(): array
 	{
@@ -320,16 +266,16 @@ and all cached items are tagged with the same tag so it's easy to invalidate the
 ```php
 <?php
 
-// …
+// ...
 
 use Symfony\Component\Cache\Adapter\TagAwareAdapterInterface;
 use Symfony\Component\Cache\CacheItem;
 use Symfony\Component\HttpFoundation\Response;
 
-class ResponseCache
+class BasicResponseCache implements ResponseCache
 {
-    const CACHE_TAG = CacheTagEnum::RESPONSE;
-    const KEY_PREFIX = CacheTagEnum::RESPONSE . '.';
+    private const CACHE_TAG = CacheTagEnum::RESPONSE;
+    private const KEY_PREFIX = CacheTagEnum::RESPONSE . '.';
 
     /**
      * @var TagAwareAdapterInterface

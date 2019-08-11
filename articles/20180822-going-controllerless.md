@@ -238,10 +238,7 @@ services:
 
   _defaults:
     autowire: true
-
-  _instanceof:
-    HelloFresh\MenuService\Presentation\HTTP\Action:
-      tags: [ action ]
+    tags: [ action ]
 
   action.app.hello:
     class: HelloFresh\MenuService\Presentation\HTTP\Action\App\HelloAction

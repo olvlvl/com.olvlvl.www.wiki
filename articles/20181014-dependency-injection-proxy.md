@@ -7,9 +7,9 @@ writing handcrafted proxies, I finally rolled up my sleeves and I decided to wri
 
 <https://github.com/olvlvl/symfony-dependency-injection-proxy>
 
-<small>**Update-20181201:** Since `symfony/dependency-injection` v4.2 it is possible to specify the
-interface that should be implemented by the proxy. The article was updated to demonstrate how
-to use that new feature.</small>
+> <small>**Update-20181201:** Since `symfony/dependency-injection` v4.2 it is possible to specify
+the interface that should be implemented by the proxy. The article was updated to demonstrate how to
+use that new feature.</small>
 
 ## What's up with Symfony's proxies?
 
