@@ -1,5 +1,4 @@
-Olivier works at [HelloFresh][] as Backend Chapter Lead for the customer retention tribes. That's
-a bit of mentoring, technical excellence, best practices, and communication.
+Olivier works at [HelloFresh][] as Backend Chapter Lead, with a team of 20 developers. 
 
 Olivier is a veteran software engineer, with more than 25 years of experience in software design,
 development, and architecture. Self-taught, he started programming at age 14, copying lines of BASIC
