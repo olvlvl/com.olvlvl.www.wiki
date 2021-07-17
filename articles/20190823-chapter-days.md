@@ -96,7 +96,7 @@ We share the page on the chapter's [Slack][] channel for feedback. We might chan
 things, like team compositions. Then the chapter day is validated and ready to go.
 
 <figure class="center">
-    <img src="resources/20190809-confluence.png" alt="The page of our first chapter day" class="height-limited" />
+    <img src="resources/20190809-confluence-light.png" alt="The page of our first chapter day" class="height-limited" />
     <figcaption>The page of our first chapter day</figcaption>
 </figure>
 
