@@ -113,7 +113,7 @@ your team start on solid foundations, and avoid wasting time digging around.
 As a parting gift, here's the word cloud that my chapter came up with during the introduction meeting. As you can see,
 documentation, dependencies, and architecture are a major concerns.
 
-![Handover word cloud](resources/20210503-handover.png)
+![Handover word cloud](resources/20210503-handover-light.png)
 
 -----
 
