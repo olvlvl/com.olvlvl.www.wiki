@@ -43,7 +43,7 @@ Now, to group these actions in a service locator, ready to be consumed, we use t
 `!tagged_locator`. The following example demonstrates how to generate an _action locator_ made from
 services tagged with `action`.
 
-**Note:** Careful! You need v4.3.4 for [there was a bug in the initial release][bug].
+> Careful! You need v4.3.4 for there was [a bug in the initial release][bug].
 
 ```yaml
 # config/presentation/http.yaml
@@ -74,7 +74,7 @@ services:
   HelloFresh\MenuService\Presentation\HTTP\Middleware\ActionMiddleware:
     arguments:
       $actionLocator: !tagged_locator { tag: action, index_by: key }
-``` 
+```
 
 ### Specify the index key with a static method
 
@@ -120,5 +120,5 @@ maintaining your own dependency injection container compiler pass and its compan
 [0]: https://symfony.com/doc/current/components/dependency_injection.html
 [1]: https://symfony.com/blog/new-in-symfony-4-3-indexed-and-tagged-service-collections
 [PSR-11]: https://www.php-fig.org/psr/psr-11/
-[bug]: https://github.com/symfony/symfony/commit/d1c6580192ab72a4aec3aab5507189911f4d9b29#diff-9a64cffb7d11a4e5d88cd1c6147cc5e7R739
+[bug]: https://github.com/symfony/symfony/pull/32604
 [tagged]: https://symfony.com/doc/4.0/service_container/tags.html#reference-tagged-services

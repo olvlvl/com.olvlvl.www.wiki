@@ -136,7 +136,7 @@ RUN docker-php-source extract \
     && docker-php-ext-install bcmath sockets
 ```
 
-And this is the Dockerfile with obtain with the **new method**. BTW, I'm not calling
+And this is the Dockerfile we obtain with the **new method**. BTW, I'm not calling
 `docker-php-source delete` because this is a base image and additional extensions might be
 installed.
 

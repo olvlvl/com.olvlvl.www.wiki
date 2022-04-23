@@ -37,23 +37,14 @@ not really relevant, let's just say it as a few methods of its own:
 
 interface MenuRepository extends EntityRepository
 {
-    /**
-     * @param Recipe $recipe
-     *
-     * @return bool
-     */
     public function activeMenuForRecipeExists(Recipe $recipe): bool;
 
     /**
-     * @param Country $country
-     *
      * @return Menu[]
      */
     public function findActiveMenusByCountry(Country $country): array;
 
     /**
-     * @param Recipe $recipe
-     *
      * @return Menu[]
      */
     public function findActiveMenusByRecipe(Recipe $recipe): array;
@@ -71,24 +62,15 @@ to an `ActiveMenuQueries` interface:
 interface ActiveMenuQueries
 {
     /**
-     * @param Country $country
-     *
      * @return Menu[]
      */
     public function findByCountry(Country $country): array;
 
     /**
-     * @param Recipe $recipe
-     *
      * @return Menu[]
      */
     public function findByRecipe(Recipe $recipe): array;
 
-    /**
-     * @param Recipe $recipe
-     *
-     * @return bool
-     */
     public function existsForRecipe(Recipe $recipe): bool;
 }
 ```
@@ -104,7 +86,7 @@ a caching layer… but that's for another article.
 ## tl;dr
 
 Extract query methods that share a same topic from your repository so you have a focused class
-that you can easily decorate to your heart's content. 
+that you can easily decorate to your heart's content.
 
 
 

@@ -358,7 +358,7 @@ class BasicResponseCache implements ResponseCache
 
 And now we're serving ~90% of the requests from cache. Yay!
 
-<img src="/images/20180201-graph.png" alt="Cache graph" />
+<img src="/resources/20180201-graph.png" alt="Cache graph" />
 
 
 

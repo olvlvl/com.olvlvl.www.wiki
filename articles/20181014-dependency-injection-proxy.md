@@ -2,20 +2,20 @@
 
 In order to avoid instantiating services that might not be used, we use [lazy services][2] that get
 instantiated only when their [proxy][3] is interacted with. Symfony comes with a proxy generator, but
-it's kind of _"the bazooka and the fly"_ story, and it does not support final classes. Tired of
-writing handcrafted proxies, I finally rolled up my sleeves and I decided to write my own generator.
+it's kind of too much for what I need, and worst of all, it does not support final classes. Tired of
+writing handcrafted proxies, I finally rolled up my sleeves to write my own generator.
 
 <https://github.com/olvlvl/symfony-dependency-injection-proxy>
 
-> <small>**Update-20181201:** Since `symfony/dependency-injection` v4.2 it is possible to specify
-the interface that should be implemented by the proxy. The article was updated to demonstrate how to
-use that new feature.</small>
+> **Update-20181201:** Since `symfony/dependency-injection` v4.2 it is possible to specify
+> the interface that should be implemented by the proxy. The article was updated to demonstrate how to
+> use that new feature.
 
 ## What's up with Symfony's proxies?
 
 Symfony uses [ocramius/proxy-manager][] to generate its proxies. It's a great solution, and it
 can proxy everything and its dog, but it's not exactly tailored for dependency injection concerns.
-Also, it produces a frightening amount of code, like 10Kb for a class with one property and one
+Also, it produces a large amount of code, like 10Kb for a class with one property and one
 method. Just [check this comparison][1] to get an idea. Besides, it's not working with final
 classes, which all of my classes implementing an interface are.
 
@@ -190,8 +190,7 @@ bytes of Symfony's, it's a nice reduction in size and complexity.
 
 ## Building the container
 
-The container is built the same way as with [symfony/proxy-manager-bridge][]. There's a little more
-work, but I guess that's what happens when you apply [SOLID][] principles :)
+The container is built the same way as with [symfony/proxy-manager-bridge][]:
 
 ```php
 <?php
@@ -208,10 +207,7 @@ use Symfony\Component\DependencyInjection\Dumper\PhpDumper;
 $builder->compile();
 
 $dumper = new PhpDumper($builder);
-$dumper->setProxyDumper(new ProxyDumper(
-    new BasicInterfaceResolver(),
-    new FactoryRenderer(new MethodRenderer)
-));
+$dumper->setProxyDumper(new ProxyDumper());
 ```
 
 
@@ -249,8 +245,7 @@ proxies to `ArrayObject` services should implement `ArrayAccess`:
 $dumper->setProxyDumper(new ProxyDumper(
     new MapInterfaceResolver(new BasicInterfaceResolver(), [
         ArrayObject::class => ArrayAccess::class,
-    ]),
-    new FactoryRenderer(new MethodRenderer)
+    ])
 ));
 ```
 

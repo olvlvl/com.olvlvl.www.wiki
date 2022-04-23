@@ -1,4 +1,4 @@
-# I wrote an implementation of psr/event-dispatcher, PSR-14
+# My implementation of psr/event-dispatcher, PSR-14
 
 Starting v5.3, Symfony's compiler pass to register event listeners and subscribers is [no longer configurable][1], that
 is, we can no longer configure multiple event dispatchers, and we need to use Symfony's tags. I understand the need for
