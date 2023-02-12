@@ -1,0 +1,43 @@
+@startuml
+
+skinparam backgroundColor transparent
+
+participant md as "My Deliveries"
+participant gw as "Gateway\n(Ambassador)"
+participant bf as "BFF"
+participant cm as "Meals"
+participant bc as "Meal Selection"
+participant ma as "Add-on"
+participant pi as "Price"
+participant cf as "Feedback"
+
+autonumber
+md -> gw: get menu
+autonumber 2 0
+gw -> gw: check token
+gw -> gw: check subscription
+note over gw
+No wasted resources
+forwarding bad requests
+end note
+autonumber 3
+gw -> bf: forward
+
+note over bf
+subscription id, delivery option,
+and product are provided as arguments
+end note
+
+autonumber 5 0
+bf -> cm: meals
+bf -> bc: meal selection
+bf -> ma: add-ons
+bf -> ma: add-on selection
+
+autonumber 6 0
+bf -> pi: meal charges
+note over bf: the following are skipped for future weeks
+bf -> cf: favorites
+bf -> cf: ratings
+
+@enduml

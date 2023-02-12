@@ -1,0 +1,20 @@
+@startuml
+
+participant Frontend
+participant Gateway
+participant API
+participant DB
+participant MenuService
+
+Frontend -> Gateway: Get Menu\nfor subscription 123
+Gateway -> API: Get Menu\nfor subscription 123
+API -> DB: Get Subscription
+API <-- DB: Subscription
+API -> API: Verify subscription belongs to user
+API -> MenuService: Get Menu
+API <-- MenuService: Menu
+API -> API: Apply Subscription related stuff
+Gateway <-- API: Menu
+Frontend <-- Gateway: Menu
+
+@enduml

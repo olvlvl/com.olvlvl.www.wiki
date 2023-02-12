@@ -2,11 +2,9 @@
 
 At HelloFresh, "My Deliveries" is one of the screens our customers interact the most with. That's
 where they review what's coming up in the next weeks and select their recipes and add-ons.
-Unfortunately we were getting a lot of complains about it, mostly related to loading times. While I
+Unfortunately we were getting a lot of complaints about it, mostly related to loading times. While I
 was writing the menu service I got an idea to improve performance. Little did I know it would take 4
 months to complete… That's the journey I'm about to tell you.
-
-## It's too big!
 
 At the time, menus were being served by our monolith, and they were huge monsters, worth 200Ko of
 compressed data. That's because they were featuring full-blow recipes, which really were the real
@@ -15,12 +13,12 @@ extraneous properties were injected to the already massive documents. Response t
 Consuming them was equally expensive, decoding JSON has its cost too, especially on low-power
 devices.
 
-## Do we need all that!?
-
 If we look closely at the "My Deliveries" screen, there's not much recipe properties being used for
 display.
- 
-<p><img src="resources/20181207-delivery-screen.jpg" alt="My Delivery screen" class="height-limited align-right" /></p>
+
+![](resources/20181207-delivery-screen.jpg)
+
+<!--p><img src="resources/20181207-delivery-screen.jpg" alt="My Delivery screen" class="height-limited align-right" /></p-->
 
 I started listing the properties actually being used on a Confluence page and I involved
 all stakeholders in the process. We came up with a final list that was working for everybody. We
@@ -60,26 +58,27 @@ that improving the customer experience is paramount, and that the "my deliveries
 After 4 months of hard work it was time to release the final PR that would switch on "preview
 recipes" in the monolith.
 
-## Release time!
+## Release time
 
 The release was a huge success. Response time was divided by 3 and response size was divided by 40!
 Our frontend chapter lead was very happy :)
 
-<p><img src="resources/20181207-smaller-menu-timings.png" alt="Smaller menu timings" /></p>
-<p><img src="resources/20181207-happy-mussa.png" alt="Happy frontend chapter lead" /></p>
+![A graph representing menu timings|The response time is devided by 3](resources/20181207-smaller-menu-timings.png)
+
+![A message from Slack|Happy frontend chapter lead](resources/20181207-happy-mussa.png)
 
 ## Lessons learned
 
 - Communication is key.
 - Keeping stakeholders involved is key.
 - Accurate software audit is key.
-- Trust… but double check. 
+- Trust… but double check.
 - Code without owner is a mystery.
 - Deprecated code is eventually a pain.
-- Serializing with [JMS][] is hugely expensive.
+- Serializing with [JMS][] is expensive.
 
 We also discovered that all the extraneous information injected in menus by the monolith were only
-required by "My Deliveries". The migration to the menu service brought tremendous performance boots
+required by _My Deliveries_. The migration to the menu service brought tremendous performance boots
 throughout the system.
 
 

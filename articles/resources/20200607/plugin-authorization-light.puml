@@ -1,0 +1,20 @@
+@startuml
+
+participant Frontend
+participant Gateway
+participant AuthPlugin
+participant Redis
+participant ServiceA
+
+Frontend -> Gateway: Get Menu\nfor subscription 123
+Gateway -> AuthPlugin: Verify subscription\nbelongs to user
+AuthPlugin -> Redis: Get identifier of user\nowning subscription
+AuthPlugin <-- Redis: User identifier
+AuthPlugin -> AuthPlugin: Compare subscription user\nwith request user
+Gateway <-- AuthPlugin: Ok or Unauthorized
+Gateway -> ServiceA: Ok: forward request to destination
+Gateway <-- ServiceA: Response
+Frontend <-- Gateway: Ok: Response
+Frontend <-- Gateway: Unauthorized
+
+@enduml

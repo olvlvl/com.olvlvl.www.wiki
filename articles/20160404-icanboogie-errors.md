@@ -76,19 +76,19 @@ class ICanBoogie\Validate\Message {
 	$args => [
 		'attribute' => "name"
 	]
-}	
+}
 ```
 
-Your translator would probably translate "is required" as "The attribute \`{attribute}\` is
-required", then the message would get formatted as "The attribute \`name\` is required".
+Your translator would probably translate `"is required"` as `"The attribute '{attribute}' is
+required"`, then the message would get formatted as `"The attribute 'name' is required"`.
 
 Formatting arguments can also be modified before the translated string is formatted. For instance,
 when [Brickrouge][] renders it's errors it modifies the formatting arguments to add the label of the
-element with a validation error, that is much nicer for the user than its machine name. "is
-required" would get translated as "The field \`{label}\` is required", then the message would get
-translated as "The field \`Name\` is required".
+element with a validation error, that is much nicer for the user than its machine name. `"is
+required"` would get translated as `"The field '{label}' is required"`, then the message would get
+formatted as `"The field 'Name' is required`.
 
-The error instance doesn't know that, and it shouldn't care, because in the ends what matter is what
+The error instance doesn't know that, and it shouldn't care, because in the end what matters is what
 displays the error, in which context.
 
 

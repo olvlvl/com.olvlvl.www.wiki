@@ -1,0 +1,30 @@
+@startuml
+
+skinparam backgroundColor transparent
+
+participant d as "My Deliveries"
+participant o as "optimizely-user-profile"
+participant c as "customer-attributes"
+participant a as "api"
+participant t as "translation"
+participant v as "voucher"
+
+autonumber
+
+d -> o: experiment profile
+d -> c: customer attributes
+d -> a: customer info
+d -> a: subscriptions
+d -> a: product options
+d -> a: deliveries
+d -> t: translations
+d -> v: vouchers
+note over d, o: 4 seconds to reach this point
+d -> a: menu
+note right: ~450 ms to fetch the menu
+d -> a: credits
+d -> a: order
+d -> a: seasonal alert
+note over d, o: 8 seconds to load the whole page
+
+@enduml

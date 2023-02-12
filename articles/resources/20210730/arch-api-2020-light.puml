@@ -1,0 +1,38 @@
+@startuml
+
+skinparam backgroundColor transparent
+
+participant md as "My Deliveries"
+participant gw as "Gateway\n(in-house)"
+participant ap as "API"
+participant d1 as "DB1"
+participant d2 as "DB2"
+participant dl as "Deliv. Logistics"
+participant dd as "Deliv. Dates"
+participant pr as "Products"
+participant cm as "Meals"
+participant bc as "Meal Selection"
+participant pi as "Price"
+participant ma as "Add-ons"
+participant cf as "Feedback"
+
+autonumber
+
+md -> gw: get menu
+gw -> gw: check token
+gw -> ap: forward
+ap -> d1: subscription
+ap -> ap: check subscription
+ap -> dl: delivery options
+ap -> dd: delivery dates
+ap -> pr: product by week
+ap -> cm: meals
+ap -> dl: delivery options
+ap -> bc: meal selection
+ap -> pi: meal charges
+ap -> d2: add-ons
+ap -> ma: add-on selection
+ap -> cf: favorites
+ap -> cf: ratings
+
+@enduml

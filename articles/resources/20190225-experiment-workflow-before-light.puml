@@ -1,0 +1,20 @@
+@startuml
+participant Frontend
+participant API
+participant Optimizely
+participant ServiceA
+participant DB1
+participant DB2
+
+Frontend -> API: Get Menu
+API -> ServiceA: Get Menu Experiment
+API <-- ServiceA: Return Menu Experiment
+API -> Optimizely: Activate User
+API <-- Optimizely: Return Variation
+API -> DB1: Persist Variation
+API -> ServiceA: Get Menu
+ServiceA -> DB1: Get Variation
+ServiceA -> DB2: Persist Menu Variation
+API <-- ServiceA: Return Menu Variation
+Frontend <-- API: Return Menu Variation
+@enduml
