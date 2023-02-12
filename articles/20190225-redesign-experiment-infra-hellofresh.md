@@ -31,7 +31,7 @@ All good? Let's go.
 
 We were a tiger team of five: the product manager and the lead developer of the experimentation team, and chapter leads: one for the web, one for the mobile apps, and me for the backend. We had a month to come up with a redesign and a working implementation for demonstration.
 
-![The team](resources/20190225-team.avif)
+![The team](resources/20190225/team.avif)
 
 We started the project with a list of grievances:
 
@@ -54,7 +54,7 @@ Adding an experiment was a lot of work, not only did we have to create the exper
 
 Some features we found in the API monolith, we also found in Optimizely admin, such as enabling/disabling an experiment. But others, such as comparing for "less than" or "greater than", were not available. Luckily, we were in direct contact with Optimizely's solution architects, and they gave us access to a development version that drastically expanded attribute comparison operators.
 
-![New comparison operations](resources/20190809-attribute-operators.png)
+![New comparison operations](resources/20190225/attribute-operators.png)
 
 Basically, the conditions were there to remove all custom code and manage experiment from Optimizely's admin only.
 
@@ -64,7 +64,7 @@ Customer attributes are used to create audiences for the experiments. For exampl
 
 The following illustration demonstrates the actual usage of customer attributes:
 
-![% of experiments using attributes](resources/20190225-attributes-light.svg)
+![% of experiments using attributes](resources/20190225/attributes-light.svg)
 
 We got rid of everything unused and came up with a curated list of attributes. The following JSON is an example:
 
@@ -90,11 +90,11 @@ The experimentation framework and the experiments were living in the API monolit
 
 The following diagram represents one of the complex interactions we had at the time. Menu experiments were configured in a ServiceA and had to be retrieved in order for the API to figure out the experiment and the variation, before it could call ServiceA again to get the variation menu. And because ServiceA needed to know the variation, a shared database was used as exchange.
 
-![](resources/20190225-experiment-workflow-before-light.svg)
+![](resources/20190225/experiment-workflow-before-light.svg)
 
 With the redesign, ServiceA has access to Optimizely and can determine variations without leaking implementation details outside the service:
 
-![](resources/20190225-experiment-workflow-after-light.svg)
+![](resources/20190225/experiment-workflow-after-light.svg)
 
 ## Comparing designs
 
@@ -102,11 +102,11 @@ With the redesign, ServiceA has access to Optimizely and can determine variation
 
 In the previous flow, we activated users when they entered the flow regardless if they were exposed to the experiment or not. This flow limited the available traffic for other experiments (you don't want a user to be subjected to multiple experiments), but also created a massive discrepancy of data, forcing us to clean up using other data sources.
 
-![Flow of the previous design](resources/20190225-flow-before-light.png)
+![Flow of the previous design](resources/20190225/flow-before-light.png)
 
 With the new design we're able to determine a variation without making any impression that would skew the data. Now, we only activate a user when the experiment is presented. All of this happens with zero latency thanks to Optimizely's SDK.
 
-![Flow of the new design](resources/20190225-flow-after-light.png)
+![Flow of the new design](resources/20190225/flow-after-light.png)
 
 ### Comparing architectures
 
@@ -116,11 +116,11 @@ The previous implementation only lived inside the API monolith, probably because
 
 The following illustration highlights the latency issues on all applications:
 
-![Optimizely Integration Before](resources/20190225-optimizely-before-light.png)
+![Optimizely Integration Before](resources/20190225/design-before-light.png)
 
 With the new design, customer attributes can be retrieved from a fast dedicated service, without involving the API monolith, and Optimizely's SDK can be used no matter the programming language. Latency has been completely removed from the frontend applications. There's still some latency in the backend service, but that's something we can afford because the internal network is fast.
 
-![Optimizely Integration After](resources/20190225-optimizely-after-light.png)
+![Optimizely Integration After](resources/20190225/design-after-light.png)
 
 ## Conclusion
 

@@ -1,20 +1,24 @@
 @startuml
 
-participant Frontend
-participant Gateway
-participant AuthPlugin
-participant Redis
-participant ServiceA
+skinparam backgroundColor transparent
 
-Frontend -> Gateway: Get Menu\nfor subscription 123
-Gateway -> AuthPlugin: Verify subscription\nbelongs to user
-AuthPlugin -> Redis: Get identifier of user\nowning subscription
-AuthPlugin <-- Redis: User identifier
-AuthPlugin -> AuthPlugin: Compare subscription user\nwith request user
-Gateway <-- AuthPlugin: Ok or Unauthorized
-Gateway -> ServiceA: Ok: forward request to destination
-Gateway <-- ServiceA: Response
-Frontend <-- Gateway: Ok: Response
-Frontend <-- Gateway: Unauthorized
+participant Frontend as f
+participant Gateway as g
+participant AuthPlugin as p
+participant Datastore as d
+participant ServiceA as s
+
+autonumber
+f -> g: Request with\nsubscription id
+g -> p: Authorize
+p -> d: Get user id\nfor subscription id
+p <-- d: User id
+p -> p: Compare JWT user id\nto Datastore user id
+g <-- p: allow or deny
+f <-- g: if denied: Unauthorized
+autonumber 7
+g -> s: if allowed: forward request to destination
+g <-- s: Response
+f <-- g: Response
 
 @enduml

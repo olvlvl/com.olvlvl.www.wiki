@@ -1,0 +1,16 @@
+@startuml
+
+skinparam backgroundColor transparent
+
+participant Monolith as m
+participant DB as d
+participant Redis as r
+
+autonumber
+m -> d: START TRANSACTION
+m -> d: INSERT subscription
+m -> d: INSERT outbox message
+m -> r: SET subscription/customer pair
+m -> d: COMMIT
+
+@enduml

@@ -58,7 +58,7 @@ curl -fsSL "https://pecl.php.net/get/$name-$version.tgz" | tar xvz -C "$dir/$nam
 `docker-php-ext-get` needs to be copied inside the Docker image to be used, which is easy to do if
 it sits next to the Dockerfile, [like the official scripts are][2]. It needs to run between
 `docker-docker-php-source extract` and `docker-docker-php-source delete`, it works with one package
-at a time, and the exact version needs to be provided (which has the side effect to help keeping the
+at a time, and the exact version needs to be provided (which has the side effect of keeping the
 Dockerfile reproducible).
 
 The following example demonstrates how to get and install `mongodb` v1.5.2:
@@ -136,9 +136,7 @@ RUN docker-php-source extract \
     && docker-php-ext-install bcmath sockets
 ```
 
-And this is the Dockerfile we obtain with the **new method**. BTW, I'm not calling
-`docker-php-source delete` because this is a base image and additional extensions might be
-installed.
+And this is the Dockerfile we obtain with the **new method**:
 
 ```dockerfile
 # This is the base image for FPM containers, to speed up building.
@@ -161,10 +159,10 @@ RUN docker-php-source extract &&\
     docker-php-ext-install bcmath sockets
 ```
 
-Much simpler. What do you think?
+Much simpler, don't you agree?
 
 
 
-[0]: 2019-06-install-php-ext-source
+[0]: /2019-06-install-php-ext-source.html
 [1]: https://externals.io/message/103977
 [2]: https://github.com/docker-library/php/tree/d92a953b086e2864b9bebc06d5e1c388a2c24ec9/7.4-rc/stretch/fpm

@@ -1,20 +1,27 @@
 @startuml
 
-participant Frontend
-participant Gateway
-participant API
-participant DB
-participant MenuService
+skinparam backgroundColor transparent
 
-Frontend -> Gateway: Get Menu\nfor subscription 123
-Gateway -> API: Get Menu\nfor subscription 123
-API -> DB: Get Subscription
-API <-- DB: Subscription
-API -> API: Verify subscription belongs to user
-API -> MenuService: Get Menu
-API <-- MenuService: Menu
-API -> API: Apply Subscription related stuff
-Gateway <-- API: Menu
-Frontend <-- Gateway: Menu
+participant Frontend as f
+participant Gateway as g
+participant API as a
+participant DB as d
+participant ServiceA as s
+
+autonumber
+f -> g: Request with\nsubscription id
+g -> a: Request with\nsubscription id
+a -> d: Query Subscription
+a <-- d: Subscription
+a -> d: Query Customer
+a <-- d: Customer
+a -> a: Verify subscription\nbelongs to customer
+g <-- a: if denied: Unauthorized
+f <-- g: Unauthorized
+autonumber 8
+a -> s: if allowed: forward Request to destination
+a <-- s: Response
+g <-- a: Response
+f <-- g: Response
 
 @enduml
