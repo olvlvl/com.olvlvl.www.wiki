@@ -1,7 +1,7 @@
 # Binding Symfony's DIC to ICanBoogie
 
 Although I really enjoy [the concept of bindings implemented in ICanBoogie][], I recognize it can be
-challenging when your application has thousands of dependencies. Also, as I'm implementing a 
+challenging when your application has thousands of dependencies. Also, as I'm implementing a
 [message bus][] for [ICanBoogie][], I recognize the value of a dependency injection container to
 instantiate all the lovely message handlers, and because I really like
 [Symfony's Dependency Injection component][], I decided to use it for this first implementation,
@@ -95,7 +95,7 @@ services:
   # Controller
 
   controller.page:
-    class: App\Presentation\Controller\PageController
+    class: App\Presentation\HTTP\PageController
 ```
 
 

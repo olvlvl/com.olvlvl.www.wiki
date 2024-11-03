@@ -29,7 +29,7 @@ The new design is made of three parts, each with a specific role: the _datastore
 
 The subscription/customer relationship is a simple pair that would be stored as key/value. We would use 3 Redis instances with cache mode disabled to guarantee the safety and the longevity of the data.
 
-Regarding key/value pairs, we would have `{country}:{subscription_id}` as key, and the customer UUID as value. We need to include the country with the subscription identifier because each country as its own database, therefore a subscription identifier is not unique across countries. We would store the customer UUID as binary (16 bytes), instead of a string (36 bytes), to reduce disk/memory usage and speed up transfers.
+Regarding key/value pairs, we would have `{country}:{subscription_id}` as key, and the customer UUID as value. We need to include the country with the subscription identifier because each country has its own database, therefore a subscription identifier is not unique across countries. We would store the customer UUID as binary (16 bytes), instead of a string (36 bytes), to reduce disk/memory usage and speed up transfers.
 
 In order to optimize the memory used by Redis, we would follow [recommendations][redis-mem] and use `HSET/HGET` commands to store/retrieve entries. It fits perfectly with our key model and persistence strategy.
 
